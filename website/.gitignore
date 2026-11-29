@@ -30,6 +30,7 @@ yarn-error.log*
 
 # local env files
 .env*.local
+.env
 
 # vercel
 .vercel
@@ -37,8 +38,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-.env
 
 /media
 # /public
@@ -52,30 +51,29 @@ node_modules/
 /playwright/.cache/
 
 # sqlite database
-website/website.db
-website/agency.db
+website.db
+agency.db
 
 # cors config files for minio
 cors.xml
 cors.json
 
 # playground files
-website/src/components/Navbar/BasicRespNav.tsx
-website/src/components/Navbar/Navbar.tsx
-website/src/components/Gallery/TinyGrid.tsx
-website/src/components/Gallery/ResposiveGrid.tsx
+src/components/Navbar/BasicRespNav.tsx
+src/components/Navbar/Navbar.tsx
+src/components/Gallery/TinyGrid.tsx
+src/components/Gallery/ResposiveGrid.tsx
 
 # db schema
-website/src/payload-generated-schema.ts
+src/payload-generated-schema.ts
 
 # seem to be legacy
-website/src/blocks/richText/RichTextBlock.tsx
-website/src/blocks/image/ImageBlock.tsx
-website/src/app/my-route/*
-
-website/src/utils/apiMock2.ts
-website/src/utils/apiMock2.ts
+src/blocks/richText/RichTextBlock.tsx
+src/blocks/image/ImageBlock.tsx
+src/app/my-route/*
+src/utils/apiMock2.ts
+src/utils/apiMock.ts
 
 
 # test images
-website/public/*
+public/*

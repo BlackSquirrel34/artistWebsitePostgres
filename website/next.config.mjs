@@ -28,6 +28,12 @@ const nextConfig = {
         port: '',
         pathname: `/${process.env.S3_BUCKET_NAME || '**'}/**`,
       },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '9000',
+        pathname: `/${process.env.S3_BUCKET_NAME || '**'}/**`,
+      },
     ],
   },
   // see https://payloadcms.com/docs/production/deployment
