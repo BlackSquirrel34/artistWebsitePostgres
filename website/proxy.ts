@@ -1,6 +1,6 @@
 import { NextResponse, NextRequest } from 'next/server'
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   // Get the protocol of the incoming request
   const protocol = req.headers.get('x-forwarded-proto') || req.nextUrl.protocol
   const host = req.headers.get('host')
