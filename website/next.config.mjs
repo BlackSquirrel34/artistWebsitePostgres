@@ -21,6 +21,8 @@ const nextConfig = {
     return webpackConfig
   },
   images: {
+    // nur für lokales Development SSRF-Protection lockern
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === 'development',
     remotePatterns: [
       {
         protocol: 'https',
