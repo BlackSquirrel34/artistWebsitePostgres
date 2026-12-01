@@ -1,3 +1,5 @@
+# syntax=docker/dockerfile:1.7
+
 # Dockerfile
 # https://www.reddit.com/r/PayloadCMS/comments/1iyiqya/here_is_a_functioning_dockerfile_for_all_those/
 
@@ -28,13 +30,19 @@ RUN npm install -g pnpm --unsafe-perm
 # Use the --yes or -y flag to automatically confirm prompts
 # RUN pnpm payload migrate:status || echo "No pending migrations found."
 # RUN pnpm payload migrate --yes || echo "No migrations to apply."
+
 # Build the application
-RUN \
-  if [ -f yarn.lock ]; then yarn run build; \
-  elif [ -f package-lock.json ]; then npm run build; \
-  elif [ -f pnpm-lock.yaml ]; then pnpm generate:importmap && pnpm run build; \
-  else echo "Lockfile not found." && exit 1; \
-  fi
+RUN --mount=type=secret,id=payload_secret \
+    --mount=type=secret,id=database_uri \
+    export PAYLOAD_SECRET="$(cat /run/secrets/payload_secret)" && \
+    export DATABASE_URI="$(cat /run/secrets/database_uri)" && \
+    if [ -f yarn.lock ]; then yarn run build; \
+    elif [ -f package-lock.json ]; then npm run build; \
+    elif [ -f pnpm-lock.yaml ]; then pnpm generate:importmap && pnpm run build; \
+    else echo "Lockfile not found." && exit 1; \
+    fi
+
+
 # Run postbuild script
 RUN pnpm run postbuild || echo "Postbuild script failed."
 # Production image, copy all the files and run next
