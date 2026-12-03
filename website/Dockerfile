@@ -21,6 +21,10 @@ RUN \
   fi
 # Rebuild the source code only when needed
 FROM base AS builder
+
+ARG S3_PUBLIC_URL
+ARG S3_BUCKET_NAME
+
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .

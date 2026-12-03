@@ -1,7 +1,7 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 
 /** @type {import('next').NextConfig} */
-const s3Endpoint = process.env.S3_ENDPOINT || ''
+const s3Endpoint = process.env.S3_PUBLIC_URL || ''
 let s3Hostname = ''
 try {
   s3Hostname = s3Endpoint ? new URL(s3Endpoint).hostname : ''
